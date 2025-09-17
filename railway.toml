@@ -1,0 +1,17 @@
+[build]
+  builder = "nixpacks"
+  installCommand = "cd backend && npm install && cd ../frontend-temp && npm install"
+  buildCommand = "cd frontend-temp && npm run build"
+  startCommand = "cd backend && node server.js"
+
+[deploy]
+  startCommand = "node server.js"
+  healthcheckPath = "/"
+  healthcheckTimeout = 30
+
+[build.environment]
+  NODE_ENV = "production"
+  NPM_CONFIG_PRODUCTION = "false"
+
+[build.args]
+  NODE_VERSION = "18"
